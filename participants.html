@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Participants: {{ event.title }}</h1>
+<div class="scroll"><table><tr><th>Name</th><th>Email</th><th>Department</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.department }}</td></tr>
+{% else %}<tr><td colspan="3">No registrations yet.</td></tr>{% endfor %}</table></div>{% endblock %}

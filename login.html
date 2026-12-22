@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Admin login</h1>
+<form class="stack" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Password <input type="password" name="password" required></label>
+<button>Log in</button></form>{% endblock %}

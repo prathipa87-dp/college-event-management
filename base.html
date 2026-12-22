@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Events</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a href="{{ url_for('index') }}">College Events</a>
+{% if session.admin %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log out</button></form>
+{% else %}<a href="{{ url_for('login') }}">Admin login</a>{% endif %}</header>
+<main>
+{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main></body></html>

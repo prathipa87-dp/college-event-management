@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Events</h1>
+{% for e in events %}
+<section><h2>{{ e.title }}</h2><p><b>{{ e.event_date }}</b>, {{ e.venue }}</p><p>{{ e.description }}</p>
+<a href="{{ url_for('register', event_id=e.id) }}">Register for this event</a>
+{% if session.admin %}<p><a href="{{ url_for('participants', event_id=e.id) }}">View participants</a></p>
+<form method="post" action="{{ url_for('delete_event', event_id=e.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Delete event</button></form>{% endif %}
+</section>
+{% else %}<p>No events yet. Log in as admin to add one.</p>{% endfor %}
+{% if session.admin %}
+<h2>Add an event</h2>
+<form class="stack" method="post" action="{{ url_for('add_event') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Title <input name="title" required></label>
+<label>Date <input type="date" name="event_date" required></label>
+<label>Venue <input name="venue" required></label>
+<label>Description <textarea name="description"></textarea></label>
+<button>Add event</button></form>
+{% endif %}{% endblock %}

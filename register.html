@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Register for {{ event.title }}</h1>
+<form class="stack" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Name <input name="name" required></label>
+<label>Email <input type="email" name="email" required></label>
+<label>Department <input name="department" required></label>
+<button>Register</button></form>{% endblock %}
